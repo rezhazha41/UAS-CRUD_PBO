@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17.0.12"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="DialogItemController"
+      spacing="12.0"
+      styleClass="dialog-container"
+      prefWidth="500.0">
+    <padding>
+        <Insets top="18" right="18" bottom="18" left="18"/>
+    </padding>
+    <children>
+        <GridPane hgap="10.0" vgap="10.0">
+            <columnConstraints>
+                <ColumnConstraints halignment="RIGHT" prefWidth="100"/>
+                <ColumnConstraints hgrow="ALWAYS"/>
+            </columnConstraints>
+
+            <!-- Title -->
+            <Label text="Judul:" GridPane.columnIndex="0" GridPane.rowIndex="0" styleClass="field-label"/>
+            <TextField fx:id="txtTitle" GridPane.columnIndex="1" GridPane.rowIndex="0" styleClass="form-input"/>
+
+            <!-- Author -->
+            <Label text="Penulis:" GridPane.columnIndex="0" GridPane.rowIndex="1" styleClass="field-label"/>
+            <TextField fx:id="txtAuthor" GridPane.columnIndex="1" GridPane.rowIndex="1" styleClass="form-input"/>
+
+            <!-- Category -->
+            <Label text="Kategori:" GridPane.columnIndex="0" GridPane.rowIndex="2" styleClass="field-label"/>
+            <ComboBox fx:id="cmbCategory" GridPane.columnIndex="1" GridPane.rowIndex="2" maxWidth="Infinity" styleClass="form-combo"/>
+
+            <!-- ISBN -->
+            <Label text="ISBN:" GridPane.columnIndex="0" GridPane.rowIndex="3" styleClass="field-label"/>
+            <TextField fx:id="txtISBN" GridPane.columnIndex="1" GridPane.rowIndex="3" styleClass="form-input"/>
+
+            <!-- Quantity -->
+            <Label text="Jumlah:" GridPane.columnIndex="0" GridPane.rowIndex="4" styleClass="field-label"/>
+            <Spinner fx:id="spnQuantity" GridPane.columnIndex="1" GridPane.rowIndex="4" styleClass="form-spinner"/>
+
+            <!-- Location -->
+            <Label text="Lokasi:" GridPane.columnIndex="0" GridPane.rowIndex="5" styleClass="field-label"/>
+            <TextField fx:id="txtLocation" GridPane.columnIndex="1" GridPane.rowIndex="5" styleClass="form-input"/>
+
+            <!-- Status -->
+            <Label text="Status:" GridPane.columnIndex="0" GridPane.rowIndex="6" styleClass="field-label"/>
+            <ComboBox fx:id="cmbStatus" GridPane.columnIndex="1" GridPane.rowIndex="6" maxWidth="Infinity" styleClass="form-combo"/>
+
+            <!-- Purchase Date -->
+            <Label text="Tanggal Beli:" GridPane.columnIndex="0" GridPane.rowIndex="7" styleClass="field-label"/>
+            <DatePicker fx:id="dpPurchaseDate" GridPane.columnIndex="1" GridPane.rowIndex="7" styleClass="form-datepicker"/>
+
+            <!-- Price -->
+            <Label text="Harga:" GridPane.columnIndex="0" GridPane.rowIndex="8" styleClass="field-label"/>
+            <TextField fx:id="txtPrice" GridPane.columnIndex="1" GridPane.rowIndex="8" styleClass="form-input"/>
+        </GridPane>
+
+        <Separator/>
+
+        <HBox spacing="8.0" alignment="CENTER_RIGHT">
+            <children>
+                <Button fx:id="btnSave" text="Simpan" styleClass="primary-button"/>
+                <Button fx:id="btnCancel" text="Batal" styleClass="secondary-button"/>
+            </children>
+        </HBox>
+    </children>
+</VBox>

@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17.0.12"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="MainController"
+            stylesheets="@styles.css"
+            prefHeight="700.0" prefWidth="1200.0"
+            styleClass="root">
+
+    <!-- TOPBAR -->
+    <top>
+        <HBox spacing="12.0" styleClass="topbar">
+            <padding>
+                <Insets top="14" right="20" bottom="14" left="20"/>
+            </padding>
+            <children>
+                <Label text="📚 Sistem Inventaris Perpustakaan"
+                       styleClass="topbar-title"/>
+                <Pane HBox.hgrow="ALWAYS"/>
+                <TextField fx:id="txtSearch"
+                           promptText="Cari judul, penulis, ISBN..."
+                           onKeyReleased="#handleSearch"
+                           styleClass="search-field"
+                           prefWidth="300.0"/>
+                <Button text="Segarkan"
+                        onAction="#handleRefresh"
+                        styleClass="ghost-button"/>
+            </children>
+        </HBox>
+    </top>
+
+    <!-- SIDEBAR -->
+    <left>
+        <VBox spacing="14.0" styleClass="sidebar">
+            <padding>
+                <Insets top="20" right="14" bottom="20" left="14"/>
+            </padding>
+            <children>
+                <Label text="Operasi" styleClass="sidebar-section-title"/>
+                <Button fx:id="btnAddItem"
+                        text="➕ Tambah Item"
+                        onAction="#handleAddItem"
+                        maxWidth="Infinity"
+                        styleClass="sidebar-action-btn"/>
+
+                <Label text="Filter" styleClass="sidebar-section-title"/>
+                <ComboBox fx:id="cmbCategory"
+                          onAction="#handleFilterCategory"
+                          maxWidth="Infinity"
+                          styleClass="modern-combo"/>
+                <ComboBox fx:id="cmbStatus"
+                          onAction="#handleFilterStatus"
+                          maxWidth="Infinity"
+                          styleClass="modern-combo"/>
+
+                <Label text="Statistik" styleClass="sidebar-section-title"/>
+                <VBox spacing="8.0" styleClass="stat-box">
+                    <children>
+                        <HBox spacing="6.0">
+                            <children>
+                                <Label text="Total Item:" styleClass="stat-label"/>
+                                <Label fx:id="lblTotalItems" text="0" styleClass="stat-value"/>
+                            </children>
+                        </HBox>
+                        <HBox spacing="6.0">
+                            <children>
+                                <Label text="Total Jumlah:" styleClass="stat-label"/>
+                                <Label fx:id="lblTotalQty" text="0" styleClass="stat-value"/>
+                            </children>
+                        </HBox>
+                        <HBox spacing="6.0">
+                            <children>
+                                <Label text="Total Nilai:" styleClass="stat-label"/>
+                                <Label fx:id="lblTotalValue" text="Rp 0" styleClass="stat-value"/>
+                            </children>
+                        </HBox>
+                    </children>
+                </VBox>
+
+                <Pane VBox.vgrow="ALWAYS"/>
+
+                <Pane VBox.vgrow="ALWAYS"/>
+                <Button text="🚪 Keluar"
+                        onAction="#handleLogout"
+                        styleClass="logout-btn"/>
+            </children>
+        </VBox>
+    </left>
+
+    <!-- CENTER: TABEL & DETAILS -->
+    <center>
+        <VBox spacing="14.0" styleClass="center-content">
+            <padding>
+                <Insets top="14" right="20" bottom="20" left="20"/>
+            </padding>
+            <children>
+                <!-- TABEL ITEMS -->
+                <VBox spacing="8.0" VBox.vgrow="ALWAYS">
+                    <children>
+                        <Label text="Daftar Item Inventaris" styleClass="section-title"/>
+                        <TableView fx:id="tblItems"
+                                   VBox.vgrow="ALWAYS"
+                                   styleClass="modern-table">
+                            <columns>
+                                <TableColumn text="No" prefWidth="40.0" fx:id="colId"/>
+                                <TableColumn text="Judul" prefWidth="200.0" fx:id="colTitle"/>
+                                <TableColumn text="Penulis" prefWidth="130.0" fx:id="colAuthor"/>
+                                <TableColumn text="Kategori" prefWidth="110.0" fx:id="colCategory"/>
+                                <TableColumn text="ISBN" prefWidth="120.0" fx:id="colISBN"/>
+                                <TableColumn text="Jml" prefWidth="60.0" fx:id="colQuantity"/>
+                                <TableColumn text="Lokasi" prefWidth="90.0" fx:id="colLocation"/>
+                                <TableColumn text="Status" prefWidth="100.0" fx:id="colStatus"/>
+                                <TableColumn text="Harga" prefWidth="100.0" fx:id="colPrice"/>
+                                <TableColumn text="Aksi" prefWidth="120.0" fx:id="colActions"/>
+                            </columns>
+                        </TableView>
+                    </children>
+                </VBox>
+
+                <!-- DETAIL PANEL -->
+                <HBox spacing="14.0" prefHeight="180.0">
+                    <children>
+                        <!-- DETAIL INFO -->
+                        <VBox spacing="10.0" styleClass="detail-card" HBox.hgrow="ALWAYS">
+                            <padding>
+                                <Insets top="14" right="16" bottom="14" left="16"/>
+                            </padding>
+                            <children>
+                                <Label text="Detail Item Terpilih" styleClass="section-title"/>
+                                <GridPane hgap="10.0" vgap="8.0">
+                                    <columnConstraints>
+                                        <ColumnConstraints halignment="RIGHT" prefWidth="100"/>
+                                        <ColumnConstraints hgrow="ALWAYS"/>
+                                    </columnConstraints>
+                                    <children>
+                                        <Label text="Judul:" GridPane.columnIndex="0" GridPane.rowIndex="0" styleClass="detail-label"/>
+                                        <Label fx:id="lblDetailTitle" text="-" GridPane.columnIndex="1" GridPane.rowIndex="0" styleClass="detail-value"/>
+
+                                        <Label text="Penulis:" GridPane.columnIndex="0" GridPane.rowIndex="1" styleClass="detail-label"/>
+                                        <Label fx:id="lblDetailAuthor" text="-" GridPane.columnIndex="1" GridPane.rowIndex="1" styleClass="detail-value"/>
+
+                                        <Label text="Jumlah:" GridPane.columnIndex="0" GridPane.rowIndex="2" styleClass="detail-label"/>
+                                        <Label fx:id="lblDetailQty" text="-" GridPane.columnIndex="1" GridPane.rowIndex="2" styleClass="detail-value"/>
+
+                                        <Label text="Lokasi:" GridPane.columnIndex="0" GridPane.rowIndex="3" styleClass="detail-label"/>
+                                        <Label fx:id="lblDetailLocation" text="-" GridPane.columnIndex="1" GridPane.rowIndex="3" styleClass="detail-value"/>
+                                    </children>
+                                </GridPane>
+                            </children>
+                        </VBox>
+
+                        <!-- ACTION BUTTONS -->
+                        <VBox spacing="8.0" prefWidth="140.0">
+                            <padding>
+                                <Insets top="14" right="14" bottom="14" left="14"/>
+                            </padding>
+                            <children>
+                                <Button text="✏️ Ubah"
+                                        onAction="#handleEditItem"
+                                        maxWidth="Infinity"
+                                        styleClass="primary-button"/>
+                                <Button text="🗑️ Hapus"
+                                        onAction="#handleDeleteItem"
+                                        maxWidth="Infinity"
+                                        styleClass="danger-button"/>
+
+                            </children>
+                        </VBox>
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+    </center>
+</BorderPane>
