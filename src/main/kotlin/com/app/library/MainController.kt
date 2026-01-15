@@ -1,3 +1,5 @@
+import com.app.library.BorrowingDialogController
+import com.app.library.BorrowingRepository
 import javafx.animation.FadeTransition
 import javafx.animation.ScaleTransition
 import javafx.application.Platform
@@ -38,8 +40,6 @@ class MainController {
     @FXML
     private lateinit var colStatus: TableColumn<Item, String>
     @FXML
-    private lateinit var colPrice: TableColumn<Item, String>
-    @FXML
     private lateinit var colActions: TableColumn<Item, String>
 
     @FXML
@@ -52,7 +52,10 @@ class MainController {
     @FXML
     private lateinit var lblTotalQty: Label
     @FXML
-    private lateinit var lblTotalValue: Label
+    private lateinit var lblBorrowedQty: Label
+    @FXML
+    private lateinit var lblTotalAsset: Label
+
 
     @FXML
     private lateinit var lblDetailTitle: Label
@@ -93,7 +96,7 @@ class MainController {
         colQuantity.setCellValueFactory { SimpleStringProperty(it.value.quantity.toString()) }
         colLocation.setCellValueFactory { SimpleStringProperty(it.value.location) }
         colStatus.setCellValueFactory { SimpleStringProperty(it.value.status) }
-        colPrice.setCellValueFactory { SimpleStringProperty(String.format("Rp %.0f", it.value.price)) }
+
 
         colActions.setCellFactory {
             object : TableCell<Item, String>() {
@@ -145,9 +148,25 @@ class MainController {
     private fun loadItems() {
         Thread {
             try {
-                val items = repository.getAllItems()
+                val allItems = repository.getAllItems()
+                val selectedCategory = cmbCategory.value
+                val selectedStatus = cmbStatus.value
+                
+                // Apply filters
+                val filteredItems = allItems.filter { item ->
+                    val categoryMatch = selectedCategory == null || 
+                                      selectedCategory == "Semua" || 
+                                      item.categoryName == selectedCategory
+                    
+                    val statusMatch = selectedStatus == null || 
+                                    selectedStatus == "Semua" || 
+                                    item.status == selectedStatus
+                    
+                    categoryMatch && statusMatch
+                }
+                
                 Platform.runLater {
-                    itemList = FXCollections.observableArrayList(items)
+                    itemList = FXCollections.observableArrayList(filteredItems)
                     tblItems.items = itemList
                     updateStatistics()
                     animateTableView()
@@ -183,9 +202,25 @@ class MainController {
         } else {
             Thread {
                 try {
-                    val items = repository.searchItems(query)
+                    val searchResults = repository.searchItems(query)
+                    val selectedCategory = cmbCategory.value
+                    val selectedStatus = cmbStatus.value
+                    
+                    // Apply filters to search results
+                    val filteredResults = searchResults.filter { item ->
+                        val categoryMatch = selectedCategory == null || 
+                                          selectedCategory == "Semua" || 
+                                          item.categoryName == selectedCategory
+                        
+                        val statusMatch = selectedStatus == null || 
+                                        selectedStatus == "Semua" || 
+                                        item.status == selectedStatus
+                        
+                        categoryMatch && statusMatch
+                    }
+                    
                     Platform.runLater {
-                        itemList = FXCollections.observableArrayList(items)
+                        itemList = FXCollections.observableArrayList(filteredResults)
                         tblItems.items = itemList
                         updateStatistics()
                     }
@@ -311,14 +346,18 @@ class MainController {
 
     private fun updateStatistics() {
         val totalItems = itemList.size
-        val totalQty = itemList.sumOf { it.quantity }
-        val totalValue = itemList.sumOf { it.quantity * it.price }
+        val availableQty = itemList.sumOf { it.quantity }
+        
+        // Fetch borrowed count
+        val borrowingRepo = BorrowingRepository()
+        val borrowedQty = borrowingRepo.getActiveBorrowingCount()
+        
+        val totalAsset = availableQty + borrowedQty
 
         lblTotalItems.text = totalItems.toString()
-        lblTotalQty.text = totalQty.toString()
-
-        val formatter = NumberFormat.getCurrencyInstance(Locale("id", "ID"))
-        lblTotalValue.text = formatter.format(totalValue)
+        lblTotalQty.text = availableQty.toString()
+        lblBorrowedQty.text = borrowedQty.toString()
+        lblTotalAsset.text = totalAsset.toString()
     }
 
     private fun animateDetailPanel() {
@@ -362,7 +401,7 @@ class MainController {
                 }
                 
                 stage.scene = scene
-                stage.title = "Sistem Perpustakaan - Masuk"
+                stage.title = "Sistem Peminjaman Buku - Masuk"
                 stage.centerOnScreen()
                 stage.show()
             }
@@ -373,12 +412,78 @@ class MainController {
     }
 
     private fun showAlert(title: String, message: String, type: Alert.AlertType) {
-        Platform.runLater {  // <-- TAMBAH INI
+        Platform.runLater {
             Alert(type).apply {
                 this.title = title
                 this.contentText = message
                 showAndWait()
             }
         }
+    }
+
+    // --- NAVIGATION & BORROWING ---
+
+    @FXML private lateinit var contentArea: javafx.scene.layout.StackPane
+    @FXML private lateinit var dashboardView: javafx.scene.layout.VBox
+    private var borrowingView: javafx.scene.Parent? = null
+
+    @FXML
+
+    fun handleBorrowBook() {
+        try {
+            val fxmlUrl = javaClass.getResource("/com/app/library/borrowing-dialog.fxml")
+                ?: throw IllegalStateException("File FXML tidak ditemukan: /com/app/library/borrowing-dialog.fxml")
+            
+            val fxmlLoader = FXMLLoader(fxmlUrl)
+            val parent = fxmlLoader.load<javafx.scene.Parent>()
+            val controller = fxmlLoader.getController<BorrowingDialogController>()
+
+            controller.setOnSaveListener {
+                loadItems() // Refresh item list (quantity changed)
+                handleShowDashboard()
+            }
+
+            val stage = Stage()
+            stage.title = "Pinjam Buku"
+            stage.scene = Scene(parent)
+            stage.initModality(javafx.stage.Modality.APPLICATION_MODAL)
+            stage.showAndWait()
+
+        } catch (e: Exception) {
+            e.printStackTrace()
+            showAlert("Error", "Gagal membuka dialog: ${e.message}", Alert.AlertType.ERROR)
+        }
+    }
+
+    @FXML
+    fun handleBorrowingHistory() {
+        try {
+            if (borrowingView == null) {
+                val fxmlUrl = javaClass.getResource("/com/app/library/borrowing-view.fxml")
+                    ?: throw IllegalStateException("File FXML tidak ditemukan: /com/app/library/borrowing-view.fxml")
+                    
+                val fxmlLoader = FXMLLoader(fxmlUrl)
+                borrowingView = fxmlLoader.load()
+            }
+
+            if (!contentArea.children.contains(borrowingView)) {
+                contentArea.children.add(borrowingView)
+            }
+
+            borrowingView?.isVisible = true
+            borrowingView?.toFront()
+            dashboardView.isVisible = false
+        } catch (e: Exception) {
+            e.printStackTrace()
+            showAlert("Error", "Gagal memuat riwayat: ${e.message}", Alert.AlertType.ERROR)
+        }
+    }
+
+    @FXML
+    fun handleShowDashboard() {
+        dashboardView.isVisible = true
+        dashboardView.toFront()
+        borrowingView?.isVisible = false
+        loadItems()
     }
 }

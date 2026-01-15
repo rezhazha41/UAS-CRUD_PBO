@@ -1,6 +1,6 @@
-# 📚 Sistem Manajemen Inventaris Perpustakaan
+# 📚 Sistem Peminjaman Buku
 
-Aplikasi desktop modern untuk mengelola inventaris buku perpustakaan, dibangun dengan JavaFX dan Kotlin.
+Aplikasi desktop modern untuk mengelola peminjaman dan inventaris buku perpustakaan, dibangun dengan JavaFX dan Kotlin.
 
 ![JavaFX](https://img.shields.io/badge/JavaFX-25.0.1-blue)
 ![Kotlin](https://img.shields.io/badge/Kotlin-2.2.20-purple)
@@ -8,53 +8,57 @@ Aplikasi desktop modern untuk mengelola inventaris buku perpustakaan, dibangun d
 
 ## 🎯 Deskripsi
 
-Sistem Manajemen Inventaris Perpustakaan adalah aplikasi desktop yang dirancang untuk membantu petugas perpustakaan dalam mengelola koleksi buku secara efisien. Aplikasi ini menyediakan antarmuka berbahasa Indonesia yang user-friendly dengan fitur CRUD lengkap, pencarian cepat, dan statistik real-time.
+Sistem Peminjaman Buku adalah aplikasi desktop yang dirancang untuk membantu petugas perpustakaan. Aplikasi ini tidak hanya mencatat inventaris buku, tetapi juga menangani sirkulasi peminjaman dan pengembalian buku dengan perhitungan stok otomatis dan statistik real-time.
 
 ## ✨ Fitur Utama
 
-- **Autentikasi Pengguna**: Login dengan show/hide password dan auto-login dengan Enter
-- **Manajemen Buku**: Tambah, ubah, dan hapus data buku dengan form yang lengkap
-- **Pencarian**: Cari buku berdasarkan judul, penulis, atau ISBN
-- **Filter**: Filter berdasarkan kategori dan status ketersediaan
-- **Statistik**: Total item, total jumlah, dan total nilai koleksi
-- **Nomor Urut Dinamis**: Tabel dengan nomor yang selalu berurutan (1, 2, 3...)
-- **Logout**: Kembali ke halaman login tanpa restart aplikasi
+### 📖 Manajemen Peminjaman
+- **Pinjam Buku**: Form mudah untuk mencatat peminjaman baru (Pilih buku → Input Peminjam).
+- **Pengembalian**: Fitur one-click return untuk mengembalikan buku.
+- **Riwayat**: Lacak siapa saja yang sedang meminjam dan riwayat pengembalian.
+- **Stok Otomatis**: Stok buku berkurang saat dipinjam dan bertambah saat dikembalikan.
+
+### 📊 Dashboard & Statistik
+- **Real-time Stats**: Total Item, Stok Tersedia, Sedang Dipinjam, dan Total Aset.
+- **Pencarian Cepat**: Cari buku berdasarkan judul, penulis, atau ISBN.
+- **Filter Pintar**: Sortir buku berdasarkan kategori dan status ketersediaan.
+
+### 🛡️ Keamanan & User Experience
+- **Login Modern**: Show/hide password dan auto-login dengan Enter.
+- **Responsif**: Tampilan menyesuaikan ukuran layar.
+- **Notifikasi**: Alert interaktif untuk setiap aksi (Berhasil/Gagal).
 
 ## 🛠️ Teknologi
 
 - **Frontend**: JavaFX 25.0.1, FXML, CSS
 - **Backend**: Kotlin 2.2.20
 - **Database**: PostgreSQL
-- **Koneksi DB**: JDBC
+- **Arsitektur**: MVC (Model-View-Controller)
 - **IDE**: IntelliJ IDEA
 
-## 📋 Persyaratan Sistem
-
-- JDK 25 atau lebih tinggi
-- JavaFX SDK 25.0.1
-- PostgreSQL 12 atau lebih tinggi
-- IntelliJ IDEA (recommended)
-
-## 🚀 Instalasi
+## 🚀 Instalasi & Setup
 
 ### 1. Clone Repository
 ```bash
-git clone https://github.com/username/LibraryInventoryApp.git
-cd LibraryInventoryApp
+git clone https://github.com/username/LibraryLendingSystem.git
+cd LibraryLendingSystem
 ```
 
 ### 2. Setup Database
+Buat database `library_inventory` di PostgreSQL. Tabel akan **dibuat otomatis** saat aplikasi pertama kali dijalankan.
+
+Jika ingin membuat manual, berikut skemanya:
 ```sql
 CREATE DATABASE library_inventory;
 
--- Buat tabel categories
+-- Tabel Kategori
 CREATE TABLE categories (
     id SERIAL PRIMARY KEY,
     name VARCHAR(100) NOT NULL,
     description TEXT
 );
 
--- Buat tabel items
+-- Tabel Buku
 CREATE TABLE items (
     id SERIAL PRIMARY KEY,
     title VARCHAR(255) NOT NULL,
@@ -65,108 +69,46 @@ CREATE TABLE items (
     location VARCHAR(100),
     status VARCHAR(50),
     purchase_date DATE,
-    price DECIMAL(10,2),
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
--- Insert data sample categories
-INSERT INTO categories (name, description) VALUES
-('Fiksi', 'Buku fiksi dan novel'),
-('Non-Fiksi', 'Buku non-fiksi'),
-('Teknik', 'Buku teknik dan teknologi');
+-- Tabel Peminjaman (Baru)
+CREATE TABLE borrowings (
+    id SERIAL PRIMARY KEY,
+    item_id INTEGER REFERENCES items(id),
+    borrower_name VARCHAR(255) NOT NULL,
+    borrower_contact VARCHAR(100),
+    borrow_date DATE NOT NULL,
+    due_date DATE NOT NULL,
+    return_date DATE,
+    status VARCHAR(50) NOT NULL,
+    notes TEXT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
 ```
 
-### 3. Konfigurasi Database
-Edit file `DatabaseConnection.kt`:
+### 3. Konfigurasi
+Cek file `src/main/kotlin/com/app/library/DatabaseConnection.kt` dan sesuaikan kredensial database Anda:
 ```kotlin
 private const val URL = "jdbc:postgresql://localhost:5432/library_inventory"
 private const val USER = "postgres"
 private const val PASSWORD = "your_password"
 ```
 
-### 4. Download JavaFX SDK
-- Download dari [openjfx.io](https://openjfx.io/)
-- Extract ke direktori pilihan Anda
-- Catat path direktori `lib`
-
-### 5. Konfigurasi IntelliJ
-1. Buka project di IntelliJ IDEA
-2. File → Project Structure → Libraries → Add JavaFX SDK
-3. Run → Edit Configurations → Add VM Options:
+### 4. Jalankan Aplikasi
+- Pastikan JavaFX SDK sudah terkonfigurasi di IntelliJ IDEA.
+- Tambahkan VM Options:
 ```
 --module-path "path/to/javafx-sdk/lib" --add-modules javafx.controls,javafx.fxml
 ```
+- Run `HelloApplication.kt`
 
-### 6. Jalankan Aplikasi
-- Jalankan `HelloApplication.kt`
-- Login dengan:
-  - Username: `admin`
-  - Password: `admin`
+## 👥 Tim Pengembang
 
-## 📁 Struktur Proyek
-
-```
-LibraryInventoryApp/
-├── src/main/kotlin/com/app/library/
-│   ├── HelloApplication.kt          # Entry point
-│   ├── LoginController.kt           # Controller login
-│   ├── MainController.kt            # Controller halaman utama
-│   ├── DialogItemController.kt      # Controller dialog form
-│   ├── ItemRepository.kt            # Data access layer
-│   ├── DatabaseConnection.kt        # Koneksi database
-│   ├── Item.kt                      # Data model Item
-│   ├── Category.kt                  # Data model Category
-│   ├── login-view.fxml              # UI Login
-│   ├── main-view.fxml               # UI Main
-│   ├── dialog-item.fxml             # UI Dialog
-│   └── styles.css                   # Styling
-├── lib/                             # External libraries
-└── README.md
-```
-
-## 💡 Cara Penggunaan
-
-### Login
-1. Masukkan username dan password
-2. Klik tombol mata untuk show/hide password
-3. Tekan Enter atau klik Login
-
-### Menambah Buku
-1. Klik tombol "➕ Tambah Item"
-2. Isi semua field pada form
-3. Klik "Simpan"
-
-### Mencari Buku
-1. Ketik keyword di search bar
-2. Hasil akan muncul secara real-time
-
-### Mengubah/Menghapus Buku
-1. Pilih buku di tabel
-2. Klik "Ubah" atau "Hapus" di panel detail
-
-## ⚠️ Catatan
-
-### JavaFX Warning
-Saat menjalankan aplikasi, mungkin muncul warning:
-```
-WARNING: Unsupported JavaFX configuration: classes were loaded from 'unnamed module'
-```
-Ini adalah **warning, bukan error**. Aplikasi tetap berjalan normal. Warning ini muncul karena JavaFX dimuat dari classpath biasa, bukan sebagai module. Untuk menghilangkannya, tambahkan VM Options seperti yang dijelaskan di bagian instalasi.
-
-## 🤝 Kontribusi
-
-Kontribusi selalu diterima! Silakan buat pull request atau laporkan issue.
-
-## 📄 Lisensi
-
-Project ini dibuat untuk keperluan pembelajaran.
-
-## 👥 Pengembang
-
-- Safik Fahreza
-- Vaizal Adi Saputra
+- **Safik Fahreza**
+- **Vaizal Adi Saputra**
 
 ---
-
-**Dibuat dengan ❤️ menggunakan JavaFX dan Kotlin**
+**Dibuat untuk tugas Besar Pemrograman Berorientasi Objek.**

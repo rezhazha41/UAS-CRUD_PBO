@@ -81,7 +81,7 @@ class LoginController {
                 }
 
                 stage.scene = scene
-                stage.title = "Sistem Manajemen Inventaris Perpustakaan"
+                stage.title = "Sistem Peminjaman Buku"
                 stage.show()
             } catch (e: Exception) {
                 e.printStackTrace()

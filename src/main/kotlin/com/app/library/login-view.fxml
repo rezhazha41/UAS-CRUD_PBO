@@ -5,49 +5,61 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<BorderPane xmlns="http://javafx.com/javafx/17.0.12"
-            xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="com.app.library.LoginController"
-            stylesheets="@styles.css"
-            prefHeight="480.0" prefWidth="820.0"
-            styleClass="root-login">
+<GridPane xmlns="http://javafx.com/javafx/17.0.12"
+          xmlns:fx="http://javafx.com/fxml/1"
+          fx:controller="com.app.library.LoginController"
+          stylesheets="@styles.css"
+          minHeight="480.0" minWidth="700.0"
+          prefHeight="600.0" prefWidth="900.0"
+          styleClass="root-login">
+    
+    <columnConstraints>
+        <ColumnConstraints percentWidth="40" minWidth="280" maxWidth="400" hgrow="SOMETIMES"/>
+        <ColumnConstraints percentWidth="60" minWidth="420" hgrow="ALWAYS"/>
+    </columnConstraints>
+    
+    <rowConstraints>
+        <RowConstraints vgrow="ALWAYS"/>
+    </rowConstraints>
 
     <!-- Kolom kiri: Ilustrasi -->
-    <left>
-        <StackPane prefWidth="380.0" styleClass="login-left">
-            <children>
-                <VBox alignment="CENTER" spacing="12.0">
-                    <children>
-                        <Label text="📚 Data Perpustakaan"
-                               styleClass="brand-title"/>
-                        <Label text="Smart inventory management untuk perpustakaan Anda"
-                               wrapText="true"
-                               maxWidth="260"
-                               styleClass="brand-subtitle"/>
-                    </children>
-                </VBox>
-            </children>
-        </StackPane>
-    </left>
+    <StackPane styleClass="login-left" GridPane.columnIndex="0" GridPane.rowIndex="0">
+        <children>
+            <VBox alignment="CENTER" spacing="12.0" maxWidth="Infinity">
+                <padding>
+                    <Insets top="30" right="30" bottom="30" left="30"/>
+                </padding>
+                <children>
+                    <Label text="📚 Sistem Peminjaman Buku"
+                           styleClass="brand-title"
+                           wrapText="true"
+                           maxWidth="Infinity"
+                           textAlignment="CENTER"/>
+                    <Label text="Kelola peminjaman buku dengan mudah dan efisien"
+                           wrapText="true"
+                           maxWidth="Infinity"
+                           textAlignment="CENTER"
+                           styleClass="brand-subtitle"/>
+                </children>
+            </VBox>
+        </children>
+    </StackPane>
 
     <!-- Kolom kanan: Form Login -->
-    <center>
-        <AnchorPane>
-            <children>
-                <VBox alignment="CENTER_LEFT" spacing="16.0"
-                      prefWidth="380.0"
-                      AnchorPane.leftAnchor="40.0"
-                      AnchorPane.rightAnchor="40.0"
-                      AnchorPane.topAnchor="60.0"
-                      AnchorPane.bottomAnchor="60.0">
+    <VBox alignment="CENTER" spacing="16.0" GridPane.columnIndex="1" GridPane.rowIndex="0" maxWidth="Infinity">
+        <padding>
+            <Insets top="40" right="40" bottom="40" left="40"/>
+        </padding>
 
                     <children>
                         <Label text="Selamat Datang 👋"
-                               styleClass="title-label"/>
+                               styleClass="title-label"
+                               wrapText="true"
+                               maxWidth="Infinity"/>
 
                         <Label text="Log in dengan akun Anda untuk melanjutkan."
                                wrapText="true"
-                               maxWidth="260"
+                               maxWidth="Infinity"
                                styleClass="subtitle-label"/>
 
                         <VBox spacing="10.0" styleClass="card">
@@ -116,7 +128,4 @@
                         </VBox>
                     </children>
                 </VBox>
-            </children>
-        </AnchorPane>
-    </center>
-</BorderPane>
+</GridPane>

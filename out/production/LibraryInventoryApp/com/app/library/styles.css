@@ -305,7 +305,7 @@
 
 .field-label {
     -fx-text-fill: #4b5563;
-    -fx-font-size: 12px;
+    -fx-font-size: 11px;
     -fx-font-weight: bold;
 }
 /* LOGIN PAGE */
@@ -321,24 +321,24 @@
 
 .brand-title {
     -fx-text-fill: #ffffff;
-    -fx-font-size: 28px;
+    -fx-font-size: 24px;
     -fx-font-weight: bold;
 }
 
 .brand-subtitle {
     -fx-text-fill: #d1d5db;
-    -fx-font-size: 13px;
+    -fx-font-size: 12px;
 }
 
 .title-label {
     -fx-text-fill: #ffffff;
-    -fx-font-size: 24px;
+    -fx-font-size: 22px;
     -fx-font-weight: bold;
 }
 
 .subtitle-label {
     -fx-text-fill: #e5e7eb;
-    -fx-font-size: 13px;
+    -fx-font-size: 12px;
 }
 
 .card {

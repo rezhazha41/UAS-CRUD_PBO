@@ -19,7 +19,7 @@
                 <Insets top="14" right="20" bottom="14" left="20"/>
             </padding>
             <children>
-                <Label text="📚 Sistem Inventaris Perpustakaan"
+                <Label text="📚 Sistem Peminjaman Buku"
                        styleClass="topbar-title"/>
                 <Pane HBox.hgrow="ALWAYS"/>
                 <TextField fx:id="txtSearch"
@@ -41,12 +41,33 @@
                 <Insets top="20" right="14" bottom="20" left="14"/>
             </padding>
             <children>
-                <Label text="Operasi" styleClass="sidebar-section-title"/>
+                <Label text="Menu Utama" styleClass="sidebar-section-title"/>
                 <Button fx:id="btnAddItem"
                         text="➕ Tambah Item"
                         onAction="#handleAddItem"
                         maxWidth="Infinity"
                         styleClass="sidebar-action-btn"/>
+                
+                <Button fx:id="btnBorrowBook"
+                        text="📖 Pinjam Buku"
+                        onAction="#handleBorrowBook"
+                        maxWidth="Infinity"
+                        styleClass="sidebar-action-btn"/>
+
+                <Separator styleClass="sidebar-separator"/>
+                
+                <Label text="Navigasi" styleClass="sidebar-section-title"/>
+                <Button fx:id="btnDashboard"
+                        text="🏠 Dashboard"
+                        onAction="#handleShowDashboard"
+                        maxWidth="Infinity"
+                        styleClass="sidebar-nav-btn"/>
+
+                <Button fx:id="btnBorrowingHistory"
+                        text="📚 Riwayat Peminjaman"
+                        onAction="#handleBorrowingHistory"
+                        maxWidth="Infinity"
+                        styleClass="sidebar-nav-btn"/>
 
                 <Label text="Filter" styleClass="sidebar-section-title"/>
                 <ComboBox fx:id="cmbCategory"
@@ -69,14 +90,20 @@
                         </HBox>
                         <HBox spacing="6.0">
                             <children>
-                                <Label text="Total Jumlah:" styleClass="stat-label"/>
+                                <Label text="Stok Tersedia:" styleClass="stat-label"/>
                                 <Label fx:id="lblTotalQty" text="0" styleClass="stat-value"/>
                             </children>
                         </HBox>
                         <HBox spacing="6.0">
                             <children>
-                                <Label text="Total Nilai:" styleClass="stat-label"/>
-                                <Label fx:id="lblTotalValue" text="Rp 0" styleClass="stat-value"/>
+                                <Label text="Sedang Dipinjam:" styleClass="stat-label"/>
+                                <Label fx:id="lblBorrowedQty" text="0" styleClass="stat-value"/>
+                            </children>
+                        </HBox>
+                        <HBox spacing="6.0">
+                            <children>
+                                <Label text="Total Aset:" styleClass="stat-label"/>
+                                <Label fx:id="lblTotalAsset" text="0" styleClass="stat-value"/>
                             </children>
                         </HBox>
                     </children>
@@ -94,11 +121,13 @@
 
     <!-- CENTER: TABEL & DETAILS -->
     <center>
-        <VBox spacing="14.0" styleClass="center-content">
-            <padding>
-                <Insets top="14" right="20" bottom="20" left="20"/>
-            </padding>
+        <StackPane fx:id="contentArea">
             <children>
+                <VBox fx:id="dashboardView" spacing="14.0" styleClass="center-content">
+                    <padding>
+                        <Insets top="14" right="20" bottom="20" left="20"/>
+                    </padding>
+                    <children>
                 <!-- TABEL ITEMS -->
                 <VBox spacing="8.0" VBox.vgrow="ALWAYS">
                     <children>
@@ -115,7 +144,7 @@
                                 <TableColumn text="Jml" prefWidth="60.0" fx:id="colQuantity"/>
                                 <TableColumn text="Lokasi" prefWidth="90.0" fx:id="colLocation"/>
                                 <TableColumn text="Status" prefWidth="100.0" fx:id="colStatus"/>
-                                <TableColumn text="Harga" prefWidth="100.0" fx:id="colPrice"/>
+
                                 <TableColumn text="Aksi" prefWidth="120.0" fx:id="colActions"/>
                             </columns>
                         </TableView>
@@ -175,5 +204,7 @@
                 </HBox>
             </children>
         </VBox>
+            </children>
+        </StackPane>
     </center>
 </BorderPane>

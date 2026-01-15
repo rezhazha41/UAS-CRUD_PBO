@@ -8,6 +8,9 @@ import javafx.stage.Stage
 class HelloApplication : Application() {
     override fun start(stage: Stage) {
         try {
+            // Initialize Database
+            DatabaseConnection.initializeTables()
+
             // Load login screen
             val fxmlUrl = javaClass.classLoader.getResource("com/app/library/login-view.fxml")
                 ?: throw Exception("login-view.fxml tidak ditemukan!")
@@ -23,7 +26,7 @@ class HelloApplication : Application() {
                 scene.stylesheets.add(cssUrl.toExternalForm())
             }
 
-            stage.title = "Sistem Perpustakaan - Masuk"
+            stage.title = "Sistem Peminjaman Buku - Masuk"
             stage.scene = scene
             stage.show()
 

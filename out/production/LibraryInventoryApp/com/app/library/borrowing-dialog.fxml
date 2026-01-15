@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17.0.12"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.app.library.BorrowingDialogController"
+      styleClass="dialog-container"
+      spacing="16.0"
+      prefWidth="450.0">
+
+    <padding>
+        <Insets top="24" right="24" bottom="24" left="24"/>
+    </padding>
+
+    <children>
+        <Label text="Form Peminjaman Buku" styleClass="section-title"/>
+
+        <GridPane hgap="12.0" vgap="12.0">
+            <columnConstraints>
+                <ColumnConstraints hgrow="NEVER" minWidth="100.0"/>
+                <ColumnConstraints hgrow="ALWAYS" minWidth="200.0"/>
+            </columnConstraints>
+
+            <!-- Book Selection -->
+            <Label text="Pilih Buku:" GridPane.columnIndex="0" GridPane.rowIndex="0" styleClass="field-label"/>
+            <ComboBox fx:id="cmbBooks" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="0" styleClass="form-combo" promptText="Pilih buku yang tersedia..."/>
+
+            <!-- Borrower Info -->
+            <Label text="Nama Peminjam:" GridPane.columnIndex="0" GridPane.rowIndex="1" styleClass="field-label"/>
+            <TextField fx:id="txtBorrowerName" GridPane.columnIndex="1" GridPane.rowIndex="1" styleClass="form-input" promptText="Nama lengkap"/>
+
+            <Label text="Kontak / HP:" GridPane.columnIndex="0" GridPane.rowIndex="2" styleClass="field-label"/>
+            <TextField fx:id="txtContact" GridPane.columnIndex="1" GridPane.rowIndex="2" styleClass="form-input" promptText="Nomor HP / Email"/>
+
+            <!-- Dates -->
+            <Label text="Tanggal Pinjam:" GridPane.columnIndex="0" GridPane.rowIndex="3" styleClass="field-label"/>
+            <DatePicker fx:id="dpBorrowDate" GridPane.columnIndex="1" GridPane.rowIndex="3" maxWidth="Infinity" styleClass="form-datepicker"/>
+
+            <Label text="Tanggal Kembali:" GridPane.columnIndex="0" GridPane.rowIndex="4" styleClass="field-label"/>
+            <DatePicker fx:id="dpDueDate" GridPane.columnIndex="1" GridPane.rowIndex="4" maxWidth="Infinity" styleClass="form-datepicker"/>
+
+            <!-- Notes -->
+            <Label text="Catatan:" GridPane.columnIndex="0" GridPane.rowIndex="5" styleClass="field-label" GridPane.valignment="TOP"/>
+            <TextArea fx:id="txtNotes" prefRowCount="3" GridPane.columnIndex="1" GridPane.rowIndex="5" styleClass="form-input" wrapText="true"/>
+
+        </GridPane>
+
+        <Separator/>
+
+        <HBox spacing="8.0" alignment="CENTER_RIGHT">
+            <children>
+                <Button fx:id="btnSave" text="Simpan Peminjaman" styleClass="primary-button"/>
+                <Button fx:id="btnCancel" text="Batal" styleClass="secondary-button"/>
+            </children>
+        </HBox>
+    </children>
+</VBox>

@@ -12,7 +12,7 @@ class DialogItemController {
     @FXML private lateinit var txtLocation: TextField
     @FXML private lateinit var cmbStatus: ComboBox<String>
     @FXML private lateinit var dpPurchaseDate: DatePicker
-    @FXML private lateinit var txtPrice: TextField
+
     @FXML private lateinit var btnSave: Button
     @FXML private lateinit var btnCancel: Button
 
@@ -53,7 +53,7 @@ class DialogItemController {
         txtLocation.text = item.location
         cmbStatus.value = item.status
         item.purchaseDate?.let { dpPurchaseDate.value = it }
-        txtPrice.text = item.price.toString()
+
     }
 
     fun setOnSaveListener(listener: (Item) -> Unit) {
@@ -79,7 +79,7 @@ class DialogItemController {
             location = txtLocation.text,
             status = cmbStatus.value,
             purchaseDate = dpPurchaseDate.value,
-            price = txtPrice.text.toDoubleOrNull() ?: 0.0
+            price = 0.0
         )
 
         onSaveListener?.invoke(item)

@@ -52,9 +52,7 @@
             <Label text="Tanggal Beli:" GridPane.columnIndex="0" GridPane.rowIndex="7" styleClass="field-label"/>
             <DatePicker fx:id="dpPurchaseDate" GridPane.columnIndex="1" GridPane.rowIndex="7" styleClass="form-datepicker"/>
 
-            <!-- Price -->
-            <Label text="Harga:" GridPane.columnIndex="0" GridPane.rowIndex="8" styleClass="field-label"/>
-            <TextField fx:id="txtPrice" GridPane.columnIndex="1" GridPane.rowIndex="8" styleClass="form-input"/>
+
         </GridPane>
 
         <Separator/>
